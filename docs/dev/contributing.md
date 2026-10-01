@@ -1,6 +1,9 @@
 # 贡献指南
 
-从克隆仓库到发起 PR 的完整流程：配置环境、理解 make targets、跑通测试体系、遵守 checklist。
+> 本项目已于 **2026-10-01 停止维护**，不再处理 issue 或 pull request。
+> 以下开发流程供 fork 和历史参考使用，详见[停止维护说明](../retirement.md)。
+
+在 fork 中配置环境、理解 make targets、跑通测试体系、遵守 checklist。
 
 ## 1. 环境
 

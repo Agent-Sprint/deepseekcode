@@ -1,5 +1,6 @@
 # deepseekcode
 
+[![维护状态：已停止](https://img.shields.io/badge/maintenance-discontinued-inactive?style=flat-square)](#维护状态)
 [![Release](https://img.shields.io/github/v/release/amemiya02/deepseekcode?style=flat-square&label=release)](https://github.com/amemiya02/deepseekcode/releases)
 [![Go Reference](https://img.shields.io/badge/go-reference-007d9c?style=flat-square&logo=go&logoColor=white)](https://pkg.go.dev/github.com/amemiya02/deepseekcode)
 [![Go Report Card](https://goreportcard.com/badge/github.com/amemiya02/deepseekcode?style=flat-square)](https://goreportcard.com/report/github.com/amemiya02/deepseekcode)
@@ -10,6 +11,20 @@
 
 面向 DeepSeek 模型的终端编码 Agent。单个 Go 二进制，三种界面（TUI / Web SPA
 / 桌面应用），可证明的前缀缓存稳定性、真实 OS 沙箱和信号驱动的模型路由。
+
+## 维护状态
+
+**本项目于 2026-10-01 停止维护。** 随着
+[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 发布，
+本项目保留为历史参考，不再提供新功能、bug 修复、安全更新或新版本。
+新用户请参阅 DeepSeek Harness 及其
+[官方文档](https://deepseek-harness.github.io/deepseek-harness/)。
+
+Homebrew tap、Scoop bucket 和项目官网已停用。源码、仓库内文档和已有的
+GitHub Releases 继续保留；最后发布的二进制版本为 **v0.4.1**。
+安装渠道清理和数据备份方法见[停止维护说明](docs/retirement.md)。
+
+下文保留本项目最终状态及历史用法。
 
 ## 为什么选择 dsc
 
@@ -64,16 +79,12 @@
 
 ## 安装
 
+以下仅供历史使用。Homebrew 和 Scoop 安装渠道已撤销。
+已有二进制可从 [GitHub Releases](https://github.com/amemiya02/deepseekcode/releases) 下载。
+
 ```sh
 # macOS / Linux
 curl -fsSL https://raw.githubusercontent.com/amemiya02/deepseekcode/main/install.sh | sh
-
-# Homebrew
-brew install amemiya02/deepseekcode/deepseekcode
-
-# Scoop
-scoop bucket add deepseekcode https://github.com/amemiya02/deepseekcode-scoop
-scoop install deepseekcode
 
 # Go
 go install github.com/amemiya02/deepseekcode/cmd/dsc@latest
@@ -167,13 +178,14 @@ make fmt         # gofmt -s -w .
 make ci          # SPA 测试 + Go 测试
 ```
 
-PR 检查清单：`make fmt && make lint && make test`
+在 fork 中开发时的检查清单：`make fmt && make lint && make test`
 
 ## 参与贡献
 
-欢迎提交 issue 和 pull request。修改 README 时，请同步更新 `README.md` 和
-`README.zh-CN.md`，并保持匹配的 `##` 结构。只记录已实现且可测试的功能。
-环境搭建、make 目标及测试分类详见 [docs/dev/contributing.md](docs/dev/contributing.md)。
+本项目已停止维护，不再处理 issue 和 pull request。欢迎在 MIT 许可证下 fork。
+在 fork 中修改 README 时，请同步更新 `README.md` 和 `README.zh-CN.md`，
+并保持匹配的 `##` 结构。只记录已实现且可测试的功能。
+历史开发环境、make 目标及测试分类详见 [docs/dev/contributing.md](docs/dev/contributing.md)。
 
 ## 致谢
 

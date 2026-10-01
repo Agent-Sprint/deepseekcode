@@ -4,7 +4,7 @@
 #
 # Usage:
 #   curl -fsSL https://raw.githubusercontent.com/amemiya02/deepseekcode/main/install.sh | sh
-#   curl -fsSL https://raw.githubusercontent.com/amemiya02/deepseekcode/main/install.sh | DSC_VERSION=v0.1.0 sh
+#   curl -fsSL https://raw.githubusercontent.com/amemiya02/deepseekcode/main/install.sh | DSC_VERSION=v0.4.1 sh
 
 set -eu
 
@@ -71,6 +71,8 @@ fetch() {
 }
 
 main() {
+  note "deepseekcode is no longer maintained (2026-10-01). This installs a historical release."
+  note "For new use, see https://github.com/deepseek-ai/deepseek-harness"
   set -- $(detect_platform)
   os="$1"; arch="$2"
 

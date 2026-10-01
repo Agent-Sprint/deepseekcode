@@ -64,9 +64,6 @@ func runUpgrade(args []string) error {
 // for the upgrade method. Returns (nil, text) for manual installs.
 func upgradeCommand(m version.Method, tag string) (*exec.Cmd, string) {
 	switch m {
-	case version.MethodBrew:
-		c := exec.Command("brew", "upgrade", "deepseekcode")
-		return c, "brew upgrade deepseekcode"
 	case version.MethodCurl:
 		c := exec.Command("sh", "-c", "curl -fsSL https://raw.githubusercontent.com/amemiya02/deepseekcode/main/install.sh | sh")
 		return c, "curl -fsSL https://raw.githubusercontent.com/amemiya02/deepseekcode/main/install.sh | sh"
@@ -89,8 +86,6 @@ func decideUpgrade(current, latest string, m version.Method) (msg, command strin
 	}
 	msg = fmt.Sprintf("update available %s → %s", current, latest)
 	switch m {
-	case version.MethodBrew:
-		command = "brew upgrade deepseekcode"
 	case version.MethodCurl:
 		command = "curl -fsSL https://raw.githubusercontent.com/amemiya02/deepseekcode/main/install.sh | sh"
 	case version.MethodGoInstall:

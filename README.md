@@ -1,5 +1,6 @@
 # deepseekcode
 
+[![Maintenance: discontinued](https://img.shields.io/badge/maintenance-discontinued-inactive?style=flat-square)](#maintenance-status)
 [![Release](https://img.shields.io/github/v/release/amemiya02/deepseekcode?style=flat-square&label=release)](https://github.com/amemiya02/deepseekcode/releases)
 [![Go Reference](https://img.shields.io/badge/go-reference-007d9c?style=flat-square&logo=go&logoColor=white)](https://pkg.go.dev/github.com/amemiya02/deepseekcode)
 [![Go Report Card](https://goreportcard.com/badge/github.com/amemiya02/deepseekcode?style=flat-square)](https://goreportcard.com/report/github.com/amemiya02/deepseekcode)
@@ -11,6 +12,21 @@
 Terminal-native coding agent for DeepSeek models. Single Go binary, three
 interfaces (TUI / Web SPA / Desktop), provable prefix-cache stability, real OS
 sandbox, and signal-driven model routing.
+
+## Maintenance status
+
+**Maintenance ended on 2026-10-01.** Following the release of
+[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness), this project
+is retained for historical reference. No further features, bug fixes, security
+updates, or releases are planned. For new use, see DeepSeek Harness and its
+[documentation](https://deepseek-harness.github.io/deepseek-harness/).
+
+The Homebrew tap, Scoop bucket, and project website are retired. Source code,
+in-repository documentation, and existing GitHub Releases remain available;
+the last published binary release is **v0.4.1**. See the
+[retirement notes](docs/retirement.md) for installation cleanup and backups.
+
+The sections below describe the final project state and historical usage.
 
 ## Why dsc
 
@@ -67,16 +83,12 @@ Build web-embedded binary: `make build-web`.
 
 ## Installation
 
+For historical use only. Homebrew and Scoop installation are no longer available.
+Existing binaries can be downloaded from [GitHub Releases](https://github.com/amemiya02/deepseekcode/releases).
+
 ```sh
 # macOS / Linux
 curl -fsSL https://raw.githubusercontent.com/amemiya02/deepseekcode/main/install.sh | sh
-
-# Homebrew
-brew install amemiya02/deepseekcode/deepseekcode
-
-# Scoop
-scoop bucket add deepseekcode https://github.com/amemiya02/deepseekcode-scoop
-scoop install deepseekcode
 
 # Go
 go install github.com/amemiya02/deepseekcode/cmd/dsc@latest
@@ -169,13 +181,15 @@ make fmt         # gofmt -s -w .
 make ci          # SPA tests + Go tests
 ```
 
-PR checklist: `make fmt && make lint && make test`
+For work in a fork: `make fmt && make lint && make test`
 
 ## Contributing
 
-Issues and pull requests welcome. Keep `README.md` and `README.zh-CN.md`
-synchronized with matching `##` structure. Document only implemented, testable
-features. See [docs/dev/contributing.md](docs/dev/contributing.md) for environment setup, make targets, and the test taxonomy.
+Maintenance has ended; issues and pull requests are no longer reviewed.
+Forks remain welcome under the MIT license. For work in a fork, keep `README.md`
+and `README.zh-CN.md` synchronized with matching `##` structure and document only
+implemented, testable features. See [docs/dev/contributing.md](docs/dev/contributing.md)
+for the historical development setup and test taxonomy.
 
 ## Acknowledgments
 

@@ -16,7 +16,7 @@ func TestDecideUpgrade(t *testing.T) {
 		{
 			"v0.1.0", "v0.2.0", version.MethodBrew,
 			"update available v0.1.0 → v0.2.0",
-			"brew upgrade deepseekcode",
+			"download from https://github.com/amemiya02/deepseekcode/releases/tag/v0.2.0",
 		},
 		{
 			"v0.1.0", "v0.2.0", version.MethodCurl,
@@ -54,5 +54,16 @@ func TestDecideUpgrade(t *testing.T) {
 			t.Errorf("decideUpgrade(%q,%q,%q) cmd = %q, want %q",
 				tt.current, tt.latest, tt.method, cmd, tt.wantCmd)
 		}
+	}
+}
+
+func TestRetiredHomebrewUpgradeRequiresManualDownload(t *testing.T) {
+	cmd, human := upgradeCommand(version.MethodBrew, "v0.4.1")
+	if cmd != nil {
+		t.Fatal("retired Homebrew installs must not execute an upgrade command")
+	}
+	want := "download from https://github.com/amemiya02/deepseekcode/releases/tag/v0.4.1 and place on $PATH"
+	if human != want {
+		t.Fatalf("upgrade instruction = %q, want %q", human, want)
 	}
 }

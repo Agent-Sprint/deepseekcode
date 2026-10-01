@@ -1,6 +1,7 @@
 version: 2
 project_name: deepseekcode
 
+# Retained for reproducible builds in forks. Package-manager publishing retired.
 release:
   replace_existing_artifacts: true
 
@@ -58,25 +59,3 @@ changelog:
       - '^test:'
       - '^ci:'
       - '^style:'
-
-# Homebrew tap. Requires GORELEASER_GITHUB_TOKEN secret with repo scope.
-brews:
-  - name: deepseekcode
-    repository:
-      owner: amemiya02
-      name: homebrew-deepseekcode
-    homepage: https://github.com/amemiya02/deepseekcode
-    description: Terminal-native coding agent for DeepSeek models.
-    license: MIT
-    test: |
-      system "#{bin}/dsc -version"
-
-# Scoop bucket for Windows. Requires GORELEASER_GITHUB_TOKEN secret with repo scope.
-scoops:
-  - name: deepseekcode
-    repository:
-      owner: amemiya02
-      name: deepseekcode-scoop
-    homepage: https://github.com/amemiya02/deepseekcode
-    description: Terminal-native coding agent for DeepSeek models.
-    license: MIT

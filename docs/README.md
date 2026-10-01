@@ -1,5 +1,9 @@
 # deepseekcode 文档
 
+> 本项目已于 **2026-10-01 停止维护**。以下文档保留为历史参考。
+> 新用户请参阅 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)。
+> 安装渠道清理、数据备份和保留内容见[停止维护说明](retirement.md)。
+
 按你的目的选择入口：
 
 ## 我想用 —— 学习路径（guide/）

@@ -1,5 +1,9 @@
 # 入门：安装到第一个会话
 
+> 本项目已于 **2026-10-01 停止维护**。本教程仅供历史使用。
+> 新用户请参阅 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)。
+> Homebrew 和 Scoop 已撤销，已有安装的清理方法见[停止维护说明](../retirement.md)。
+
 > **目标：** 30 分钟内装好 `dsc` 并完成第一次对话。
 >
 > **前提：** 会用终端、持有一个 DeepSeek API key（在 [platform.deepseek.com](https://platform.deepseek.com) 申请）。
@@ -10,14 +14,6 @@
 
 `dsc` 是单文件静态二进制，无运行时依赖。
 
-### Homebrew（macOS / Linux）
-
-```sh
-brew install amemiya02/deepseekcode/deepseekcode
-```
-
-> **注意：** tap 已配置但尚未发布；v0.1.0 正式发布前，请使用下方其他渠道。
-
 ### curl | sh（任意 Unix）
 
 ```sh
@@ -27,7 +23,7 @@ curl -fsSL https://raw.githubusercontent.com/amemiya02/deepseekcode/main/install
 固定版本：
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/amemiya02/deepseekcode/main/install.sh | DSC_VERSION=v0.1.0 sh
+curl -fsSL https://raw.githubusercontent.com/amemiya02/deepseekcode/main/install.sh | DSC_VERSION=v0.4.1 sh
 ```
 
 自定义安装目录（默认 `~/.local/bin`）：
@@ -36,14 +32,7 @@ curl -fsSL https://raw.githubusercontent.com/amemiya02/deepseekcode/main/install
 curl -fsSL https://raw.githubusercontent.com/amemiya02/deepseekcode/main/install.sh | PREFIX=/usr/local sh
 ```
 
-### Scoop（Windows）
-
-```sh
-scoop bucket add deepseekcode https://github.com/amemiya02/deepseekcode-scoop
-scoop install deepseekcode
-```
-
-### Go install（需要 Go ≥ 1.23）
+### Go install（需要 Go ≥ 1.26.3）
 
 ```sh
 go install github.com/amemiya02/deepseekcode/cmd/dsc@latest
@@ -195,6 +184,9 @@ All checks passed.
 
 ### 升级
 
+本项目不再发布新版本；以下命令仅用于查询或安装已有历史版本。
+旧二进制可能仍建议使用 Homebrew 升级，该渠道已撤销，请改用 GitHub Releases。
+
 检查是否有新版本并打印升级命令（默认不执行）：
 
 ```sh
@@ -213,7 +205,7 @@ dsc upgrade --apply
 dsc upgrade --check
 ```
 
-`dsc upgrade` 通过检测二进制自身路径自动判断安装方式，并给出对应的升级命令（brew / curl | sh / go install / 手动下载）。
+`dsc upgrade` 通过检测二进制自身路径自动判断安装方式，并给出对应的升级命令（curl | sh / go install / 手动下载）。Homebrew 安装会改为提示手动下载历史版本。
 
 ### 卸载
 
