@@ -104,7 +104,16 @@ func CompareVersions(current, latest string) int {
 
 func parseVer(v string) [3]int {
 	var out [3]int
-	for i, p := range strings.SplitN(strings.TrimPrefix(v, "v"), ".", 3) {
+	v = strings.TrimPrefix(v, "v")
+	// Drop the git-describe suffix ("-3-gabc123") and any pre-release tail. A
+	// fork built on top of a tag reports e.g. "v0.4.1-1-g6ff7d22"; without this
+	// the third component parses as "1-1-g6ff7d22" -> 0 and the build looks
+	// older than the release it is based on, so `dsc upgrade` suggests
+	// downgrading over the local patch.
+	if i := strings.IndexByte(v, '-'); i >= 0 {
+		v = v[:i]
+	}
+	for i, p := range strings.SplitN(v, ".", 3) {
 		if i >= 3 {
 			break
 		}

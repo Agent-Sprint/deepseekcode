@@ -48,6 +48,8 @@ func TestCompareVersions(t *testing.T) {
 		{"v0.1", "v0.1.0", 0},
 		{"v0.1.0", "v0.1", 0},
 		{"v1.0.0", "v0.9.9", 1},
+		{"v0.4.1-1-g6ff7d22", "v0.4.1", 0},
+		{"v0.4.1-1-g6ff7d22", "v0.4.2", -1},
 	}
 	for _, tt := range tests {
 		got := CompareVersions(tt.current, tt.latest)
