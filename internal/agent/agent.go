@@ -385,8 +385,14 @@ func New(client *llm.Client, reg *tools.Registry, pol *permissions.Policy, model
 
 	// loopDetection is a method (it reads a.loopFloor), so StopWhen is wired
 	// after the literal rather than inside it.
+	//
+	// The step ledger (a.steps) is never reset between Run calls, so this cap
+	// bounds an Agent's whole lifetime, not one prompt: in a long-lived session
+	// (dsc serve / ACP) the count accumulates across prompts and, once it hits
+	// the limit, every later prompt stops immediately with max_steps. 5000
+	// leaves room for multi-hour tasks while still bounding a runaway loop.
 	a.StopWhen = []StopCondition{
-		MaxSteps(50),
+		MaxSteps(5000),
 		a.loopDetection(5, 3),
 	}
 

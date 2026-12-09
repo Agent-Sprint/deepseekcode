@@ -80,7 +80,8 @@ func (r StopReason) IsSuccess() bool {
 // step and stops on the first that fires.
 type StopCondition func(steps []StepRecord) (stop bool, reason StopReason)
 
-// MaxSteps caps total agent steps in a single Run. Default 50 in v0.1.
+// MaxSteps caps the agent's cumulative step ledger (see agent.New's default).
+// The ledger spans every Run on the same Agent, not one prompt.
 func MaxSteps(n int) StopCondition {
 	return func(steps []StepRecord) (bool, StopReason) {
 		if len(steps) >= n {
