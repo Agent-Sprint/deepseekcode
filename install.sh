@@ -1,18 +1,28 @@
 #!/usr/bin/env sh
-# install.sh — download the latest dsc release binary into ~/.local/bin
-# (or $PREFIX/bin when PREFIX is set). Idempotent.
+# install.sh — install a pinned dsc release build from the Agent-Sprint fork.
+# Idempotent. Installs into $PREFIX/bin (default ~/.local/bin).
+#
+# This is a fork of amemiya02/deepseekcode, which retired at v0.4.1. It is not
+# a mirror: it serves the fork's own release artifacts and never falls back to
+# upstream's.
 #
 # Usage:
-#   curl -fsSL https://raw.githubusercontent.com/amemiya02/deepseekcode/main/install.sh | sh
-#   curl -fsSL https://raw.githubusercontent.com/amemiya02/deepseekcode/main/install.sh | DSC_VERSION=v0.1.0 sh
+#   curl -fsSL https://raw.githubusercontent.com/Agent-Sprint/deepseekcode/v0.4.1-maxsteps.1/install.sh | sh
+#   curl -fsSL .../install.sh | DSC_VERSION=v0.4.1-maxsteps.1 sh
+#
+# The version is pinned on purpose. An unpinned installer is exactly how the
+# stock upstream binary (step cap 50, counted across every prompt) kept coming
+# back after being patched.
 
 set -eu
 
-REPO="amemiya02/deepseekcode"
+REPO="Agent-Sprint/deepseekcode"
 BIN_NAME="dsc"
 PREFIX="${PREFIX:-$HOME/.local}"
 DEST_DIR="$PREFIX/bin"
-VERSION="${DSC_VERSION:-}"
+# The release this script ships with. Override deliberately, not accidentally.
+DEFAULT_VERSION="v0.4.1-maxsteps.1"
+VERSION="${DSC_VERSION:-$DEFAULT_VERSION}"
 
 err() { printf >&2 "install.sh: %s\n" "$*"; exit 1; }
 note() { printf "==> %s\n" "$*"; }
@@ -37,7 +47,9 @@ detect_platform() {
 }
 
 resolve_version() {
-  if [ -n "$VERSION" ]; then
+  # VERSION is pinned (see DEFAULT_VERSION). Only an explicit "latest" queries
+  # the API, so a default install can never drift onto another release.
+  if [ -n "$VERSION" ] && [ "$VERSION" != "latest" ]; then
     printf "%s\n" "$VERSION"
     return
   fi
