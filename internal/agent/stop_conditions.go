@@ -80,11 +80,27 @@ func (r StopReason) IsSuccess() bool {
 // step and stops on the first that fires.
 type StopCondition func(steps []StepRecord) (stop bool, reason StopReason)
 
-// MaxSteps caps the agent's cumulative step ledger (see agent.New's default).
-// The ledger spans every Run on the same Agent, not one prompt.
+// MaxSteps caps the agent's cumulative step ledger. A subagent installs it on
+// a fresh Agent that runs exactly once, so it bounds that single Run. The
+// default on a long-lived Agent is maxSteps below, which measures from the
+// start of the current Run instead of the ledger length.
 func MaxSteps(n int) StopCondition {
 	return func(steps []StepRecord) (bool, StopReason) {
 		if len(steps) >= n {
+			return true, StopMaxSteps
+		}
+		return false, StopUnknown
+	}
+}
+
+// maxSteps is the per-Run step budget used by agent.New. The ledger is shared
+// across every Run on an Agent (undo and branch resolution index into it), so
+// the budget is counted from the ledger length captured when the Run started.
+// Per-Run, an exhausted session recovers on the next prompt instead of
+// stopping after a single step forever.
+func (a *Agent) maxSteps(n int) StopCondition {
+	return func(steps []StepRecord) (bool, StopReason) {
+		if len(steps)-a.runStart >= n {
 			return true, StopMaxSteps
 		}
 		return false, StopUnknown

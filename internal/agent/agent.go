@@ -303,7 +303,11 @@ type Agent struct {
 
 	toolCallCount int
 	steps         []StepRecord
-	gitReader     *gitctx.Reader // lazily constructed per cwd
+	// runStart is len(steps) when the current Run began; the default step cap
+	// counts from here so its budget is per-prompt. The ledger itself is never
+	// truncated, because /undo and branch resolution index into it.
+	runStart  int
+	gitReader *gitctx.Reader // lazily constructed per cwd
 
 	// compactionFloor is the step index at/after which StepRecord.MessageCount
 	// boundaries are valid for /undo (T3.5). A compaction renumbers a.Messages,
@@ -386,13 +390,13 @@ func New(client *llm.Client, reg *tools.Registry, pol *permissions.Policy, model
 	// loopDetection is a method (it reads a.loopFloor), so StopWhen is wired
 	// after the literal rather than inside it.
 	//
-	// The step ledger (a.steps) is never reset between Run calls, so this cap
-	// bounds an Agent's whole lifetime, not one prompt: in a long-lived session
-	// (dsc serve / ACP) the count accumulates across prompts and, once it hits
-	// the limit, every later prompt stops immediately with max_steps. 5000
-	// leaves room for multi-hour tasks while still bounding a runaway loop.
+	// The ledger (a.steps) spans the Agent's lifetime and is never cleared, so
+	// the cap is measured from a.runStart (set at the top of Run): every prompt
+	// gets a fresh budget. Counting the raw ledger length instead would let one
+	// long-lived session (dsc serve / ACP, or the TUI) exhaust the cap once and
+	// then stop every later prompt after a single step.
 	a.StopWhen = []StopCondition{
-		MaxSteps(5000),
+		a.maxSteps(5000),
 		a.loopDetection(5, 3),
 	}
 
@@ -568,9 +572,11 @@ func (a *Agent) Run(ctx context.Context, userPrompt string) (reason StopReason, 
 	a.steerMu.Lock()
 	a.steerQueue = nil
 	a.steerMu.Unlock()
-	// Each Run gets its own single loop-break nudge and a fresh detection floor.
+	// Each Run gets its own single loop-break nudge, a fresh detection floor,
+	// and a fresh step budget (the ledger keeps growing; see maxSteps).
 	a.loopNudged = false
 	a.loopFloor = 0
+	a.runStart = len(a.steps)
 	a.checkpoints = newCheckpointIndex()
 
 	defer func() {
